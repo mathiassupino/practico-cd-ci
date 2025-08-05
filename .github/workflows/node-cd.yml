@@ -1,0 +1,27 @@
+name: Deploy en Producción
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repo
+        uses: actions/checkout@v3
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Ejecutar tests
+        run: npm test
+
+      - name: 🚀 Deploy (ficticio)
+        run: echo "Acá iría tu script de deploy, por ejemplo subir a un VPS o render.com"
